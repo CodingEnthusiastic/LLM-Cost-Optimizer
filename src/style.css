@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f6f2; color: #16352f; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 980px; padding: 0 5% 5rem; margin: auto; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid #cdd9d4; }
+header b { font-size: 21px; letter-spacing: -1px; }
+header span, p { color: #496660; }
+h1 { margin: 48px 0 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -.05em; }
+p { max-width: 60ch; margin: 14px 0 32px; }

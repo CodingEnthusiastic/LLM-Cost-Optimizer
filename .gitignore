@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env*
+!.env.example
+/Web Dev Assignment 2026 Credex.pdf
