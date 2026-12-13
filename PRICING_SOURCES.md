@@ -46,3 +46,8 @@ USD per million billable tokens, checked 2026-12-13. Standard paid tier, excludi
 - [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing) lists two unique endpoints. Flash aliases share one model. Above rates are peak (01–04 and 06–10 UTC weekdays excluding Chinese holidays). Off-peak Pro costs $0.66 / $1.98 with $0.022 reads and Flash costs $0.15 / $0.60 with $0.003 reads. Split mixed schedules into separate lines. Use peak for comparisons unless off-peak is selected.
 - The 20% committed capacity scenario is a fictional Meterline assumption from the brief.
 
+
+### Cache thresholds
+
+Checked 2026-12-13. [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching/) uses 1,024 tokens, [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) 512 for these models and [Gemini 4](https://ai.google.dev/gemini-api/docs/caching) 4,096. For Groq, Mistral and [DeepSeek](https://api-docs.deepseek.com/guides/kv_cache) the estimator applies a 1,024-token planning cutoff as a product assumption. No additional fees for explicit cache storage are modeled.
+
