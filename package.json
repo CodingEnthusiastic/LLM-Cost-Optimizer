@@ -7,7 +7,7 @@
     "build": "vite build",
     "lint": "biome lint src",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/workload.test.ts"
+    "test": "node --test src/workload.test.ts src/engine.test.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.0",
