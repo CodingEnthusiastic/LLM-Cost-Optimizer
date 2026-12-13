@@ -1,9 +1,11 @@
+import { catalog, lookup } from "./catalog.ts";
 import "./style.css";
 import { choices, ranges, isWorkload } from "./workload.ts";
 
 const labels = {
 	provider: "Provider",
-	model: "Model ID",
+	model: "Model",
+	period: "DeepSeek pricing window",
 	task: "Task",
 	quality: "Quality requirement",
 	requests: "Requests / month",
@@ -33,7 +35,7 @@ function update(save = true) {
 		for (const name of Object.keys(ranges)) {
 			if (draft[name] !== "") line[name] = Number(draft[name]);
 		}
-		if (isWorkload(line)) {
+		if (isWorkload(line) && lookup(line)) {
 			ready++;
 			requests += BigInt(line.requests);
 		}
@@ -69,23 +71,49 @@ function appendLine(draft: Record<string, unknown> = {}) {
 		const label = document.createElement("label");
 		label.textContent = labels[name];
 		let field: HTMLInputElement | HTMLSelectElement;
-		if (name in choices) {
+		if (name === "model") {
+			const models = document.createElement("select");
+			field = models;
+			const provider = form.querySelector("select");
+			if (!provider) throw new Error("Provider field missing");
+			const refresh = () => {
+				models.replaceChildren(new Option("Choose a model", ""));
+				for (const item of catalog.filter(
+					(m) => m.provider === provider.value,
+				)) {
+					models.add(
+						new Option(
+							item.name.startsWith("qwen")
+								? item.name + " (preview)"
+								: item.name,
+							item.name,
+						),
+					);
+				}
+			};
+			refresh();
+			provider.oninput = refresh;
+			if (
+				typeof draft.model === "string" &&
+				draft.model &&
+				!Array.from(models.options).some((o) => o.value === draft.model)
+			) {
+				models.add(new Option("Unsupported: " + draft.model, draft.model));
+				models.setCustomValidity("Select a catalog model");
+			}
+			models.oninput = () => models.setCustomValidity("");
+			provider.onchange = () => models.setCustomValidity("");
+		} else if (name in choices) {
 			field = document.createElement("select");
 			for (const item of choices[name as keyof typeof choices])
 				field.add(new Option(item, item));
 		} else {
 			field = document.createElement("input");
-			if (name === "model") {
-				field.maxLength = 100;
-				field.pattern = ".*\\S.*";
-				field.placeholder = "Enter model ID";
-			} else {
-				const [min, max] = ranges[name as keyof typeof ranges];
-				field.type = "number";
-				field.min = String(min);
-				field.max = String(max);
-				if (max === 100) field.value = "0";
-			}
+			const [min, max] = ranges[name as keyof typeof ranges];
+			field.type = "number";
+			field.min = String(min);
+			field.max = String(max);
+			if (max === 100) field.value = "0";
 		}
 		field.required = true;
 		field.name = name;

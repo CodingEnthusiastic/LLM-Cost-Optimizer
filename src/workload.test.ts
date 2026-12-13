@@ -4,6 +4,7 @@ import { isWorkload, type Workload } from "./workload.ts";
 
 const line: Workload = {
 	provider: "Groq",
+	period: "Peak",
 	model: "example",
 	task: "Chat",
 	quality: "Good enough is fine",

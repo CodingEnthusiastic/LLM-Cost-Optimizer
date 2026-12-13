@@ -1,5 +1,6 @@
 export const choices = {
 	provider: ["OpenAI", "Anthropic", "Google", "Mistral", "DeepSeek", "Groq"],
+	period: ["Peak", "Off-peak"],
 	task: [
 		"Chat",
 		"Classification / extraction",
@@ -13,8 +14,8 @@ export const choices = {
 
 export const ranges = {
 	requests: [1, Number.MAX_SAFE_INTEGER],
-	input: [1, Number.MAX_SAFE_INTEGER],
-	output: [0, Number.MAX_SAFE_INTEGER],
+	input: [1, 100000],
+	output: [0, 8192],
 	prefix: [0, 100],
 	batch: [0, 100],
 } as const;
