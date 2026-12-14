@@ -1,3 +1,4 @@
+import { intakePanel } from "./intake.ts";
 import { report } from "./engine.ts";
 import type { Workload } from "./workload.ts";
 import { catalog, lookup } from "./catalog.ts";
@@ -27,11 +28,58 @@ add.textContent = "+ Add workload";
 const note = document.createElement("p");
 note.textContent =
 	"Estimates use up to 100,000 input and 8,192 output tokens per request. DeepSeek rates apply to comparisons too. Peak hours are 01–04 and 06–10 UTC on weekdays outside Chinese holidays. Savings assume warm cache hits and may route 30% of requests as easy. Validate quality before switching. Commitment excluded.";
-editor.append(rows, add, status, summary, note);
+const calculate = document.createElement("button");
+calculate.textContent = "Calculate savings";
+const results = document.createElement("section");
+results.tabIndex = -1;
+const intake = intakePanel((lines) => {
+	const first = rows.querySelector("form");
+	if (
+		first &&
+		rows.childElementCount === 1 &&
+		!first.querySelector("[data-inferred]") &&
+		Array.from(
+			first.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+				"input,select",
+			),
+		).every((field) =>
+			field instanceof HTMLSelectElement
+				? field.selectedIndex === 0
+				: field.value === "" || field.value === "0",
+		) &&
+		!first.querySelector("input[name=requests]")?.matches(":valid")
+	)
+		rows.replaceChildren();
+	const forms = lines.map((line) => appendLine({ ...line }));
+	renumber();
+	update();
+	forms[0].querySelector("select")?.focus();
+});
+editor.append(intake, rows, add, status, summary, calculate, results, note);
+calculate.onclick = () => {
+	for (const form of rows.querySelectorAll("form"))
+		if (!form.reportValidity()) return;
+	const lines = update(false);
+	if (lines.length !== rows.childElementCount) return;
+	const estimate = report(lines);
+	results.textContent =
+		new Intl.NumberFormat("en-US", {
+			style: "currency",
+			currency: "USD",
+		}).format(estimate.optimized) + " estimated per month";
+	results.focus();
+};
 
 function update(save = true) {
-	const drafts = Array.from(rows.querySelectorAll("form"), (form) =>
-		Object.fromEntries(new FormData(form)),
+	const drafts = Array.from(
+		rows.querySelectorAll("form"),
+		(form) =>
+			({
+				...(Object.fromEntries(new FormData(form)) as Record<string, unknown>),
+				inferred: Array.from(form.querySelectorAll("[data-inferred]"), (el) =>
+					el.getAttribute("data-inferred"),
+				),
+			}) as Record<string, unknown>,
 	);
 	let requests = 0n;
 	const complete: Workload[] = [];
@@ -46,23 +94,19 @@ function update(save = true) {
 		}
 	}
 	const ready = complete.length;
-	const usd = new Intl.NumberFormat("en-US", {
-		style: "currency",
-		currency: "USD",
-		maximumFractionDigits: 4,
-	});
-	const result = report(complete);
+	results.replaceChildren();
 	summary.textContent =
 		ready === drafts.length
-			? `${requests.toLocaleString("en-US")} requests per month · ${usd.format(result.current)} list → ${usd.format(result.optimized)} estimated / month`
+			? `${requests.toLocaleString("en-US")} requests per month`
 			: `${ready} of ${drafts.length} workloads complete`;
-	if (!save) return;
+	if (!save) return complete;
 	try {
 		localStorage.setItem(key, JSON.stringify(drafts));
 		status.textContent = "Saved on this device";
 	} catch {
 		status.textContent = "Storage unavailable. Changes may be lost on reload.";
 	}
+	return complete;
 }
 
 function appendLine(draft: Record<string, unknown> = {}) {
@@ -130,7 +174,15 @@ function appendLine(draft: Record<string, unknown> = {}) {
 		field.required = true;
 		field.name = name;
 		const value = draft[name];
-		if (typeof value === "string") field.value = value;
+		if (typeof value === "string" || typeof value === "number")
+			field.value = String(value);
+		if (Array.isArray(draft.inferred) && draft.inferred.includes(name)) {
+			const tag = document.createElement("span");
+			tag.textContent = "Inferred";
+			tag.dataset.inferred = name;
+			label.append(tag);
+			field.addEventListener("input", () => tag.remove(), { once: true });
+		}
 		label.append(field);
 		form.append(label);
 	}

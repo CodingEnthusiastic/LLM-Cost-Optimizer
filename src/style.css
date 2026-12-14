@@ -137,3 +137,47 @@ strong {
 form label:nth-of-type(3) {
 	grid-column: 1 / -1;
 }
+.intake {
+	background: #e2eee6;
+	border-radius: 18px;
+	padding: 24px;
+	margin-bottom: 24px;
+}
+.intake label {
+	font-size: 18px;
+}
+.intake p {
+	font-size: 14px;
+	margin: 8px 0 16px;
+}
+textarea {
+	display: block;
+	width: 100%;
+	margin-top: 12px;
+	border-radius: 10px;
+	padding: 14px;
+	border: 1px solid #a5bab4;
+	font: 400 16px / 1.5 system-ui;
+	resize: vertical;
+}
+.intake button:disabled {
+	visibility: visible;
+	opacity: 0.7;
+	cursor: progress;
+}
+[data-inferred] {
+	font-size: 12px;
+	background: #fff1c6;
+	color: #694600;
+	border-radius: 6px;
+	margin-left: 6px;
+	padding: 2px 5px;
+}
+#editor > strong {
+	margin-bottom: 12px;
+}
+@media (min-width: 681px) {
+	form label:nth-of-type(5) {
+		grid-column: span 3;
+	}
+}
