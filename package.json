@@ -1,18 +1,19 @@
 {
-  "name": "tokenledger",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "biome lint src",
-    "typecheck": "tsc --noEmit",
-    "test": "node --test src/workload.test.ts src/engine.test.ts src/server/intake.test.ts"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.3.0",
-    "@types/node": "^24.0.0",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.0"
-  }
+	"name": "tokenledger",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"start": "node src/server/start.ts",
+		"build": "vite build",
+		"lint": "biome lint src",
+		"typecheck": "tsc --noEmit",
+		"test": "node --test src/workload.test.ts src/engine.test.ts src/server/intake.test.ts src/extraction.test.ts"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.3.0",
+		"@types/node": "^24.0.0",
+		"typescript": "^5.9.3",
+		"vite": "^7.3.0"
+	}
 }
