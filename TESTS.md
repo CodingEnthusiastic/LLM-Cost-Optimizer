@@ -8,7 +8,7 @@ Run `npm test` on Node 24. The first five tests are in src/workload.test.ts.
 4. Reject invalid request counts including unsafe integers.
 5. Validate cache and batch percentages independently.
 
-These cover manual workload validation. AI response tests are scheduled for Day 3.
+These cover manual workload validation. See the intake and HTTP tests below.
 
 ## Manual smoke check
 
@@ -31,3 +31,13 @@ The same npm test command runs src/engine.test.ts. The suite covers the followin
 11. Mixed workload totals and annualization.
 12. Destination cache eligibility after a model change.
 
+
+## Day 3 verification
+
+Run npm test for all suites.
+
+- src/server/intake.test.ts checks per-IP fixed windows and global UTC rollover after 100 reservations.
+- src/extraction.test.ts checks inference preservation, unknown models and invalid numbers, then malformed flags, extra fields and line counts.
+- src/server/http.test.ts checks disabled and blocked requests, reservation retention on upstream errors, exact call and alert thresholds, and private signup validation with duplicate submissions.
+
+For browser verification, try manual entry without credentials. With a structured fixture, reload before calculation, edit an inferred field, calculate and then change the volume. Confirm the old report disappears until recalculated.

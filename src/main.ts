@@ -1,5 +1,6 @@
 import { intakePanel } from "./intake.ts";
-import { report } from "./engine.ts";
+import { renderResults } from "./results.ts";
+import "./results.css";
 import type { Workload } from "./workload.ts";
 import { catalog, lookup } from "./catalog.ts";
 import "./style.css";
@@ -61,13 +62,7 @@ calculate.onclick = () => {
 		if (!form.reportValidity()) return;
 	const lines = update(false);
 	if (lines.length !== rows.childElementCount) return;
-	const estimate = report(lines);
-	results.textContent =
-		new Intl.NumberFormat("en-US", {
-			style: "currency",
-			currency: "USD",
-		}).format(estimate.optimized) + " estimated per month";
-	results.focus();
+	renderResults(results, lines);
 };
 
 function update(save = true) {

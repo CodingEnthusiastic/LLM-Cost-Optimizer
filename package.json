@@ -3,12 +3,12 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "vite",
+		"dev": "vite build && node src/server/start.ts",
 		"start": "node src/server/start.ts",
 		"build": "vite build",
 		"lint": "biome lint src",
 		"typecheck": "tsc --noEmit",
-		"test": "node --test src/workload.test.ts src/engine.test.ts src/server/intake.test.ts src/extraction.test.ts"
+		"test": "node --test src/workload.test.ts src/engine.test.ts src/server/intake.test.ts src/extraction.test.ts src/server/http.test.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.3.0",

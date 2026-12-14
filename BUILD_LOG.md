@@ -11,3 +11,10 @@
 **Learned:** Groq bills batch tokens without cache discounts. Comparing scenarios keeps the savings attribution consistent.
 **Stuck on:** DeepSeek publishes two distinct endpoints. Documented the exception instead of counting aliases. The first customer conversation still needs real notes.
 **Tomorrow:** Add protected structured intake, editable review and detailed results. Check assumptions against user feedback.
+
+## Day 3 — 2026-12-14
+**Hours worked:** ~0.1 (estimated assisted session time)
+**Shipped today:** Used Codex to add guarded Groq extraction, editable review, the savings dashboard and private call or alert requests. Ran 26 tests and checked responsive layouts in Edge with disabled AI and a mock response.
+**Learned:** Valid model and provider enums can still form an impossible pair. Both sides now check the catalog before using a draft.
+**Stuck on:** Live extraction still needs verification with a dedicated server key. Real customer interview notes remain outstanding.
+**Tomorrow:** Persist shareable reports, add social previews and transactional email, then verify the deployed flow.

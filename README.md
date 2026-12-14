@@ -2,13 +2,15 @@
 
 TokenLedger helps engineers and founders inventory monthly LLM traffic before comparing costs. Compare monthly text inference costs across 18 models on six providers. Add a line per workload to see list spend and a deterministic estimate accounting for model selection, routing, prefix reuse and batch eligibility.
 
-See [rates and limitations](PRICING_SOURCES.md) and [task suitability](MODEL_TIERS.md). Treat savings as scenarios to validate with production traces. The interface currently shows monthly totals. Detailed results and AI intake are planned for Day 3.
+See [rates and limitations](PRICING_SOURCES.md) and [task suitability](MODEL_TIERS.md). Treat savings as scenarios to validate with production traces. Optionally describe a workload, review inferred values, then calculate. The report compares three candidates per line and shows organic savings separately from the commitment scenario.
 
 ## Quick start
 
-Use Node.js 24 LTS and npm. Run `npm ci`, then `npm run dev` and open the printed URL. No environment variables are needed. Drafts stay in this browser on this origin, so avoid entering sensitive information on shared machines.
+Use Node.js 24 LTS and npm. Run `npm ci`, then `npm run dev` and open http://localhost:3000. This builds once and serves both UI and API. Restart after edits. Manual entry works without a key. To enable AI, set GROQ_API_KEY in the server environment before starting. Never use a VITE_ prefix. PORT defaults to 3000.
 
-Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. To deploy this static milestone, use the build command on a static host and publish only `dist/`.
+Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Deploy with `npm ci && npm run build` and `npm start` on one Node host with TLS and a persistent writable .local directory. Never serve the project root. Keep a dedicated key for this deployment. See [budget constraints](ARCHITECTURE.md) and [prompt](PROMPTS.md).
+
+Drafts stay in this browser. Submitting a description sends that text to Groq. Only explicit call and alert requests save an email address and intent in private SQLite storage. This milestone does not send mail or schedule calls.
 
 ## Decisions
 

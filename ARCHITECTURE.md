@@ -67,3 +67,13 @@ The editor passes validated lines to report in src/engine.ts. The engine has no 
 
 1,000 Astra requests with 2,000 input and 500 output tokens cost $36. With a fully shared prefix and 50% deferred, the unchanged-model scenario costs $9 for batch, $0.04 for the first synchronous request and $10.3792 for 499 hits, totaling $19.4192. A separate 1,000-request DeepSeek Flash line with the same lengths at off-peak list rates adds $0.60. Combined baseline is $36.60.
 
+
+## Day 3 • Intake and results
+
+The Node process serves only built HTML, JS and CSS. POST /api/intake receives JSON with one description. The handler bounds the envelope to 12 KiB and trims text to a maximum of 2,000 UTF-16 code units. A fixed-minute limit allows five reservations per socket IP. Forwarded headers are ignored. Behind a shared proxy all visitors may share that allowance until a trusted proxy is configured.
+
+SQLite BEGIN IMMEDIATE serializes the IP and UTC day counters. At most 100 calls are authorized per day across all users, reserving $0.05 each. No retries or refunds, including on timeout. [Groq rates](https://console.groq.com/docs/models) checked 2026-12-14 give a conservative upper estimate of (131072 × $0.17 + 4096 × $0.36) / 1000000 = $0.0237568 per call using the entire context as input plus the output cap. Only the fixed model is used, with no tools. Recheck rates before deployment. The cap depends on a dedicated key and one durable database. Independent replicas or deleting the database would reset protection. Move reservations to shared transactional storage before scaling.
+
+The eight-second provider timeout and ten-second client deadline return control to manual entry. Missing credentials, budget failures, invalid output and exhausted caps leave the editor usable. Both server and client validate drafts. Inferred markers persist until edited. Only Calculate savings calls the engine. Edits clear stale results.
+
+POST /api/interest records opt-in email, purpose and timestamp in separate storage. Its independent limiter uses the same five per minute and 100 per day thresholds, with a 1 KiB body limit. Duplicate email and purpose pairs are ignored. No email delivery or public report storage yet.
