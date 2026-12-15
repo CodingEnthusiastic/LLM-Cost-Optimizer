@@ -106,3 +106,38 @@ form.signup {
 		width: 100%;
 	}
 }
+.sharing a {
+	display: block;
+	color: #145748;
+	margin: 12px 0;
+}
+.sharing summary {
+	cursor: pointer;
+	margin-top: 18px;
+	font-weight: 650;
+}
+.sharing form {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	padding: 16px;
+	margin: 12px 0 0;
+}
+.sharing form label:nth-of-type(n) {
+	grid-column: auto;
+}
+.sharing form p,
+.sharing form output {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+.sharing form button {
+	grid-column: 1 / -1;
+	justify-self: start;
+	color: white;
+	background: #145748;
+	padding: 12px 18px;
+}
+.sharing button:disabled {
+	visibility: visible;
+	opacity: 0.6;
+}

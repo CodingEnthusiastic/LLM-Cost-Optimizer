@@ -1,3 +1,4 @@
+import { sharePanel } from "./share.ts";
 import { report } from "./engine.ts";
 import type { Workload } from "./workload.ts";
 import { eligible } from "./tiers.ts";
@@ -49,7 +50,7 @@ export function renderResults(root: HTMLElement, lines: Workload[]) {
 			`${money(data.monthlySavings)} saved per month before commitment`,
 		),
 	);
-	root.append(banner);
+	root.append(banner, sharePanel(lines));
 
 	const insight = element("aside");
 	const scenario = offer(data.monthlySavings);
