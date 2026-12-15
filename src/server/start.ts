@@ -1,3 +1,5 @@
+import { reports } from "./reports.ts";
+import { publicPage, card } from "./public.ts";
 import { signup } from "./signup.ts";
 import { createServer } from "node:http";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
@@ -18,6 +20,16 @@ try {
 } catch {
 	console.error("Signup unavailable");
 }
+const port = Number(process.env.PORT ?? 3000);
+const origin = new URL(process.env.PUBLIC_URL ?? `http://localhost:${port}`)
+	.origin;
+if (!/^https?:\/\//.test(origin)) throw Error("Provide an HTTP(S) PUBLIC_URL");
+let store: ReturnType<typeof reports> | undefined;
+try {
+	store = reports(".local/reports.sqlite");
+} catch {
+	console.error("Report storage unavailable");
+}
 const key = process.env.GROQ_API_KEY;
 let handler = intake(undefined, () => false);
 if (key) {
@@ -30,6 +42,41 @@ if (key) {
 }
 createServer({ requestTimeout: 15000 }, (req, res) => {
 	const path = req.url?.split("?")[0] ?? "";
+	if (path === "/api/reports") {
+		if (store) return void store.publish(req, res);
+		res.writeHead(503);
+		res.end();
+		return;
+	}
+	const match = /^\/r\/([a-f0-9-]{36})(\/card\.png)?$/.exec(path);
+	if (match) {
+		const data = store?.read(match[1]);
+		if (!data) {
+			res.writeHead(404);
+			res.end();
+			return;
+		}
+		res.setHeader("Cache-Control", "public, max-age=86400");
+		if (match[2]) {
+			void card(data)
+				.then((png) => {
+					res.writeHead(200, { "Content-Type": "image/png" });
+					res.end(png);
+				})
+				.catch(() => {
+					res.writeHead(500);
+					res.end();
+				});
+		} else {
+			res.writeHead(200, {
+				"Content-Type": "text/html; charset=utf-8",
+				"Content-Security-Policy":
+					"default-src 'none'; style-src 'unsafe-inline'",
+			});
+			res.end(publicPage(data, `${origin}/r/${match[1]}`));
+		}
+		return;
+	}
 	if (path === "/api/interest") {
 		if (interest) return void interest(req, res);
 		res.writeHead(503);
