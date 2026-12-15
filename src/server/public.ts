@@ -19,7 +19,7 @@ export function publicPage(data: Snapshot, url: string) {
  <p>${line.provider} · ${line.model} · ${line.requests.toLocaleString("en-US")} requests/month</p>
  <p>${line.input} input and ${line.output} output tokens/request</p>
  <b>${usd(result.current)} → ${usd(result.best.cost)} per month</b>
- <p>Recommended plan · ${result.best.legs.map((leg) => leg.model.name + " × " + leg.requests.toLocaleString("en-US")).join(" + ")}</p>
+ <p>Recommended plan · ${result.best.legs.map((leg) => `${leg.model.name} × ${leg.requests.toLocaleString("en-US")}`).join(" + ")}</p>
  <p>Monthly savings · ${usd(result.monthlySavings)}</p></article>`;
 		})
 		.join("");

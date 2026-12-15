@@ -130,14 +130,14 @@ form.signup {
 	grid-column: 1 / -1;
 	margin: 0;
 }
-.sharing form button {
+.report .sharing form button {
 	grid-column: 1 / -1;
 	justify-self: start;
 	color: white;
 	background: #145748;
 	padding: 12px 18px;
 }
-.sharing button:disabled {
+.report .sharing button:disabled {
 	visibility: visible;
 	opacity: 0.6;
 }

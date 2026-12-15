@@ -76,4 +76,23 @@ SQLite BEGIN IMMEDIATE serializes the IP and UTC day counters. At most 100 calls
 
 The eight-second provider timeout and ten-second client deadline return control to manual entry. Missing credentials, budget failures, invalid output and exhausted caps leave the editor usable. Both server and client validate drafts. Inferred markers persist until edited. Only Calculate savings calls the engine. Edits clear stale results.
 
-POST /api/interest records opt-in email, purpose and timestamp in separate storage. Its independent limiter uses the same five per minute and 100 per day thresholds, with a 1 KiB body limit. Duplicate email and purpose pairs are ignored. No email delivery or public report storage yet.
+POST /api/interest records opt-in email, purpose and timestamp in separate storage. Its independent limiter uses the same five per minute and 100 per day thresholds, with a 1 KiB body limit. Duplicate email and purpose pairs are ignored. The separate report delivery flow is described below.
+
+## Day 4 • Published snapshots and private delivery
+
+```mermaid
+flowchart LR
+  Results -->|Explicit publish| Validate[Validate and recompute]
+  Validate --> Public[(reports.sqlite)]
+  Public --> HTML[Anonymous HTML]
+  Public --> Card[PNG preview]
+  Results -->|Email opt-in and ID| Save[Validate report ID]
+  Save --> Leads[(leads.sqlite)]
+  Save -->|Recipient and trusted link| Resend
+```
+
+POST /api/reports allows 1–20 lines in 32 KiB. The server projects each validated line onto the ten workload fields and recomputes the report from its own catalog. A random UUID identifies an immutable snapshot. Public GET /r/:id and /r/:id/card.png use the stored estimate so pricing changes cannot rewrite prior reports. The card uses a numeric savings value and timestamp only. The URL is a bearer link, not authentication. Noindex discourages indexing and does not prevent forwarding. Cache lifetime is one day.
+
+POST /api/save accepts up to 2 KiB and validates a known report ID. Private lead rows are keyed by normalized email and report ID. Both new endpoints have independent five-per-minute socket IP limits and 100 daily reservations, separate from AI spend. Never trust a user-provided report URL or Host header. Generate absolute links from PUBLIC_URL.
+
+The [Resend adapter](https://resend.com/docs/api-reference/emails/send-email) uses an eight-second timeout and a stable hash of address and URL for provider idempotency. HTTP 204 means provider acceptance, 202 means saved with delivery disabled and 502 means saved with unconfirmed delivery. Contact details do not appear in the public projection. Keep .local out of the image build context and expose only compiled assets and explicit routes.

@@ -41,3 +41,14 @@ Run npm test for all suites.
 - src/server/http.test.ts checks disabled and blocked requests, reservation retention on upstream errors, exact call and alert thresholds, and private signup validation with duplicate submissions.
 
 For browser verification, try manual entry without credentials. With a structured fixture, reload before calculation, edit an inferred field, calculate and then change the volume. Confirm the old report disappears until recalculated.
+
+## Day 4 verification
+
+Run npm test.
+
+- src/server/reports.test.ts checks unique IDs, authoritative recomputation, field allowlisting and invalid workload rejection.
+- src/server/public.test.ts checks anonymous HTML, social metadata, PNG dimensions and changes in image bytes when savings change.
+- src/server/delivery.test.ts checks provider payload, stable idempotency keys and rejected sends with a simulated transport.
+- src/server/http.test.ts also checks nonexistent IDs, private field limits, spend band validation and disabled, accepted and failed delivery states.
+
+Local Edge smoke test on December 15 used a temporary data directory. At 390 px width create a report and save optional fields. Restart Node with the same directory, open the URL in a fresh 375 px session and verify private fields are absent. Check the PNG response and 404s for an unknown report and the database path.

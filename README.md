@@ -10,7 +10,9 @@ Use Node.js 24 LTS and npm. Run `npm ci`, then `npm run dev` and open http://loc
 
 Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Deploy with `npm ci && npm run build` and `npm start` on one Node host with TLS and a persistent writable .local directory. Never serve the project root. Keep a dedicated key for this deployment. See [budget constraints](ARCHITECTURE.md) and [prompt](PROMPTS.md).
 
-Drafts stay in this browser. Submitting a description sends that text to Groq. Only explicit call and alert requests save an email address and intent in private SQLite storage. This milestone does not send mail or schedule calls.
+Drafts stay in this browser. Submitting a description sends that text to Groq. Create a public link only when you want to share your models, volumes and savings. Anyone with that URL can view the snapshot. Email, optional company, role and spend band stay in separate private storage. Configure Resend and an HTTPS origin for transactional delivery. Call and alert requests record interest only.
+
+See [deployment instructions](DEPLOYMENT.md) for Docker, persistent storage and email configuration.
 
 ## Decisions
 

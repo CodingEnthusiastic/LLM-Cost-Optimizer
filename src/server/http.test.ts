@@ -97,3 +97,39 @@ test("signup validates addresses and accepts idempotent requests", async () => {
 	assert.equal(await post(handler, data), 204);
 	assert.equal(await post(handler, data), 204);
 });
+import { delivery } from "./delivery.ts";
+test("report delivery requires a real report and separates disabled and accepted mail", async () => {
+	const id = "11111111-2222-4333-8444-555555555555";
+	const data = {
+		email: "user@example.org",
+		company: "Test Co",
+		role: "Engineer",
+		band: "Under $50",
+		id,
+	};
+	const exists = (value: string) => value === id;
+	const disabled = delivery(":memory:", "https://example.org", exists);
+	assert.equal(await post(disabled, { ...data, id: "0".repeat(36) }), 400);
+	assert.equal(await post(disabled, { ...data, role: "x".repeat(101) }), 400);
+	assert.equal(await post(disabled, { ...data, band: "bad" }), 400);
+	assert.equal(await post(disabled, data), 202);
+	const accepted = delivery(
+		":memory:",
+		"https://example.org",
+		exists,
+		async (email, url) => {
+			assert.equal(email, data.email);
+			assert.equal(url, `https://example.org/r/${id}`);
+		},
+	);
+	assert.equal(await post(accepted, data), 204);
+	const failed = delivery(
+		":memory:",
+		"https://example.org",
+		exists,
+		async () => {
+			throw Error();
+		},
+	);
+	assert.equal(await post(failed, data), 502);
+});
