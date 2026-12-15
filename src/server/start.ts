@@ -1,3 +1,4 @@
+import { delivery, resend } from "./delivery.ts";
 import { reports } from "./reports.ts";
 import { publicPage, card } from "./public.ts";
 import { signup } from "./signup.ts";
@@ -30,6 +31,22 @@ try {
 } catch {
 	console.error("Report storage unavailable");
 }
+let saveReport: ReturnType<typeof delivery> | undefined;
+try {
+	const { RESEND_API_KEY, MAIL_FROM, PUBLIC_URL } = process.env;
+	const mail =
+		RESEND_API_KEY && MAIL_FROM && PUBLIC_URL && origin.startsWith("https://")
+			? resend(RESEND_API_KEY, MAIL_FROM)
+			: undefined;
+	saveReport = delivery(
+		".local/leads.sqlite",
+		origin,
+		(id) => Boolean(store?.read(id)),
+		mail,
+	);
+} catch {
+	console.error("Lead storage unavailable");
+}
 const key = process.env.GROQ_API_KEY;
 let handler = intake(undefined, () => false);
 if (key) {
@@ -42,6 +59,12 @@ if (key) {
 }
 createServer({ requestTimeout: 15000 }, (req, res) => {
 	const path = req.url?.split("?")[0] ?? "";
+	if (path === "/api/save") {
+		if (saveReport) return void saveReport(req, res);
+		res.writeHead(503);
+		res.end();
+		return;
+	}
 	if (path === "/api/reports") {
 		if (store) return void store.publish(req, res);
 		res.writeHead(503);
