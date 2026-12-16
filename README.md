@@ -1,5 +1,7 @@
 # TokenLedger
 
+**Live app** · [https://tokenledger.netlify.app](https://tokenledger.netlify.app/)
+
 TokenLedger helps engineers and founders inventory monthly LLM traffic before comparing costs. Compare monthly text inference costs across 18 models on six providers. Add a line per workload to see list spend and a deterministic estimate accounting for model selection, routing, prefix reuse and batch eligibility.
 
 See [rates and limitations](PRICING_SOURCES.md) and [task suitability](MODEL_TIERS.md). Treat savings as scenarios to validate with production traces. Optionally describe a workload, review inferred values, then calculate. The report compares three candidates per line and shows organic savings separately from the commitment scenario.
@@ -8,7 +10,7 @@ See [rates and limitations](PRICING_SOURCES.md) and [task suitability](MODEL_TIE
 
 [Watch the 26-second local demo (MP4)](docs/demo.mp4) · [Setup and submission checklist](SUBMISSION.md)
 
-The walkthrough uses a synthetic workload and changes the deferred share to 25%. [Open TokenLedger](https://tokenledger.netlify.app/)
+The walkthrough uses a synthetic workload and changes the deferred share to 25%.
 
 ![Sample workload editor](docs/workload.png)
 ![Monthly and annual estimates](docs/results.png)
