@@ -1,0 +1,15 @@
+file 'start.png'
+duration 3
+file 'workload.png'
+duration 4
+file 'adjust.png'
+duration 2
+file 'results.png'
+duration 5
+file 'comparison.png'
+duration 5
+file 'share.png'
+duration 3
+file 'public.png'
+duration 4
+file 'public.png'

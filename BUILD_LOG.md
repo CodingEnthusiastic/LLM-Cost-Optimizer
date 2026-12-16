@@ -25,3 +25,10 @@
 **Learned:** Creating the public snapshot before asking for contact details lets the report remain useful even when email is unavailable. A restart test confirmed the link survives a new server process.
 **Stuck on:** No public host or verified sender is configured. Email transport was simulated. The local Docker engine was unavailable. Customer interview notes remain outstanding.
 **Tomorrow:** Verify a live deployment and email if provisioned, audit accessibility and finish launch materials with real interview evidence.
+
+## Day 5 — 2026-12-16
+**Hours worked:** ~0.27 (estimated assisted session time)
+**Shipped today:** Added a sample workload, adjusted mobile and keyboard interactions, prepared business analysis and a retrospective, captured a local MP4 and screenshots, and wrote the submission checklist with Codex.
+**Learned:** An automated accessibility pass and a responsive layout do not establish mobile performance. The deployed page still needs an independent audit.
+**Stuck on:** Anonymous GitHub access returned 404. Hosting, live mail, live prompt testing and three customer interviews still need evidence. Published reading is labeled separately.
+**Tomorrow:** Check the hosted flow and CI if available, reconcile real interview notes, verify actual hours and complete the final log entry.

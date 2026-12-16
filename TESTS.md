@@ -52,3 +52,7 @@ Run npm test.
 - src/server/http.test.ts also checks nonexistent IDs, private field limits, spend band validation and disabled, accepted and failed delivery states.
 
 Local Edge smoke test on December 15 used a temporary data directory. At 390 px width create a report and save optional fields. Restart Node with the same directory, open the URL in a fresh 375 px session and verify private fields are absent. Check the PNG response and 404s for an unknown report and the database path.
+
+## Day 5 browser checks
+
+On the local production build, axe-core reported no violations on the initial and calculated pages. A 375 px Edge viewport check covered the sample calculation and anonymous report without horizontal overflow. The walkthrough uses a temporary SQLite directory and disabled external credentials. See SUBMISSION.md for required live checks.

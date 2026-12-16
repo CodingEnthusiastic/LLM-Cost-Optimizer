@@ -4,6 +4,17 @@ TokenLedger helps engineers and founders inventory monthly LLM traffic before co
 
 See [rates and limitations](PRICING_SOURCES.md) and [task suitability](MODEL_TIERS.md). Treat savings as scenarios to validate with production traces. Optionally describe a workload, review inferred values, then calculate. The report compares three candidates per line and shows organic savings separately from the commitment scenario.
 
+## Walkthrough
+
+[Watch the 26-second local demo (MP4)](docs/demo.mp4) · [Setup and submission checklist](SUBMISSION.md)
+
+The walkthrough uses a synthetic workload and changes the deferred share to 25%. Public hosting is pending.
+
+![Sample workload editor](docs/workload.png)
+![Monthly and annual estimates](docs/results.png)
+![Savings breakdown and candidate models](docs/comparison.png)
+![Anonymous snapshot](docs/public.png)
+
 ## Quick start
 
 Use Node.js 24 LTS and npm. Run `npm ci`, then `npm run dev` and open http://localhost:3000. This builds once and serves both UI and API. Restart after edits. Manual entry works without a key. To enable AI, set GROQ_API_KEY in the server environment before starting. Never use a VITE_ prefix. PORT defaults to 3000.
