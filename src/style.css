@@ -194,7 +194,7 @@ header b {
 	color: #145748;
 	font-weight: 650;
 }
-h1 + p {
+main > h1:first-of-type + p {
 	margin-bottom: 18px;
 	font-size: 18px;
 }
@@ -227,7 +227,7 @@ h1 + p {
 		gap: 10px 20px;
 		align-items: center;
 	}
-	.intake label,
+	#editor .intake label,
 	.intake output {
 		grid-column: 1 / -1;
 	}

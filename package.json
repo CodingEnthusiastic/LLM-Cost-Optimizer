@@ -3,8 +3,8 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "vite build && node src/server/start.ts",
-		"start": "node src/server/start.ts",
+		"dev": "vite build && node --env-file-if-exists=.env src/server/start.ts",
+		"start": "node --env-file-if-exists=.env src/server/start.ts",
 		"build": "vite build",
 		"lint": "biome lint src",
 		"typecheck": "tsc --noEmit",
