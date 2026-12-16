@@ -22,6 +22,7 @@ const editor = document.querySelector<HTMLElement>("#editor");
 if (!editor) throw new Error("Missing editor");
 const key = "tokenledger.draft.v1";
 const rows = document.createElement("div");
+rows.className = "workloads";
 const status = document.createElement("output");
 const summary = document.createElement("strong");
 const add = document.createElement("button");
@@ -33,7 +34,8 @@ const calculate = document.createElement("button");
 calculate.textContent = "Calculate savings";
 const results = document.createElement("section");
 results.tabIndex = -1;
-const intake = intakePanel((lines) => {
+results.setAttribute("aria-label", "Cost comparison");
+function addDrafts(lines: Record<string, unknown>[]) {
 	const first = rows.querySelector("form");
 	if (
 		first &&
@@ -54,8 +56,29 @@ const intake = intakePanel((lines) => {
 	const forms = lines.map((line) => appendLine({ ...line }));
 	renumber();
 	update();
-	forms[0].querySelector("select")?.focus();
-});
+	forms[0].querySelector("select")?.focus({ preventScroll: true });
+	forms[0].scrollIntoView({ block: "start" });
+}
+const intake = intakePanel((lines) =>
+	addDrafts(lines.map((line) => ({ ...line }))),
+);
+const example = document.querySelector<HTMLButtonElement>("#example");
+if (example)
+	example.onclick = () =>
+		addDrafts([
+			{
+				provider: "OpenAI",
+				model: "gpt-6.3-astra",
+				period: "Peak",
+				task: "Chat",
+				quality: "Good enough is fine",
+				requests: 40000,
+				input: 3000,
+				output: 350,
+				prefix: 60,
+				batch: 10,
+			},
+		]);
 editor.append(intake, rows, add, status, summary, calculate, results, note);
 calculate.onclick = () => {
 	for (const form of rows.querySelectorAll("form"))
@@ -193,7 +216,10 @@ function renumber() {
 		const heading = form.querySelector("h2");
 		if (heading) heading.textContent = title;
 		const button = form.querySelector("button");
-		if (button) button.disabled = rows.childElementCount === 1;
+		if (button) {
+			button.disabled = rows.childElementCount === 1;
+			button.setAttribute("aria-label", `Remove workload ${i + 1}`);
+		}
 	});
 }
 add.onclick = () => {

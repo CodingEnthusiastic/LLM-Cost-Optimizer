@@ -181,3 +181,71 @@ textarea {
 		grid-column: span 3;
 	}
 }
+main {
+	max-width: 1120px;
+}
+header b {
+	color: #145748;
+}
+#example {
+	margin: 0 0 28px;
+	background: #fff;
+	border: 1px solid #145748;
+	color: #145748;
+	font-weight: 650;
+}
+h1 + p {
+	margin-bottom: 18px;
+	font-size: 18px;
+}
+.workloads form,
+.report {
+	scroll-margin-top: 18px;
+}
+.workloads form {
+	border-top: 4px solid #327c67;
+}
+.workloads form h2 {
+	font-size: 21px;
+}
+.workloads form label:nth-of-type(3) {
+	grid-column: span 2;
+}
+@media (min-width: 681px) {
+	.workloads form label:nth-of-type(n) {
+		grid-column: span 2;
+	}
+	.workloads form label:nth-of-type(4),
+	.workloads form label:nth-of-type(5),
+	.workloads form label:nth-of-type(9),
+	.workloads form label:nth-of-type(10) {
+		grid-column: span 3;
+	}
+	.intake {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 10px 20px;
+		align-items: center;
+	}
+	.intake label,
+	.intake output {
+		grid-column: 1 / -1;
+	}
+	.intake p {
+		margin: 0;
+	}
+	.intake output:empty {
+		display: none;
+	}
+}
+@media (max-width: 680px) {
+	.workloads form label:nth-of-type(n) {
+		grid-column: 1 / -1;
+	}
+	header span {
+		font-size: 12px;
+	}
+	.intake {
+		padding: 16px;
+	}
+}

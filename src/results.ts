@@ -188,5 +188,6 @@ export function renderResults(root: HTMLElement, lines: Workload[]) {
 		card.append(table);
 		root.append(card);
 	});
-	root.focus();
+	root.focus({ preventScroll: true });
+	root.scrollIntoView({ block: "start" });
 }
