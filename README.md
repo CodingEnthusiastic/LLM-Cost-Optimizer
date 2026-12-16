@@ -8,7 +8,7 @@ See [rates and limitations](PRICING_SOURCES.md) and [task suitability](MODEL_TIE
 
 [Watch the 26-second local demo (MP4)](docs/demo.mp4) · [Setup and submission checklist](SUBMISSION.md)
 
-The walkthrough uses a synthetic workload and changes the deferred share to 25%. Public hosting is pending.
+The walkthrough uses a synthetic workload and changes the deferred share to 25%. [Open TokenLedger](https://tokenledger.netlify.app/)
 
 ![Sample workload editor](docs/workload.png)
 ![Monthly and annual estimates](docs/results.png)

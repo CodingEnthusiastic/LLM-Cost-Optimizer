@@ -17,3 +17,7 @@ With Node 24 LTS use `npm ci`, `npm run build`, then `npm start`. Open http://lo
 ## Production checks still required
 
 Confirm HTTPS access from outside the host, survival across deployment, production mobile Lighthouse scores and one real email delivery. The compose health check verifies HTTP availability only.
+
+## Netlify and Render
+
+The [frontend](https://tokenledger.netlify.app/) publishes dist from main. netlify.toml proxies /api/* and /r/* to https://llm-cost-optimizer.onrender.com, including nested PNG requests. Keep the browser calls relative. Set PUBLIC_URL=https://tokenledger.netlify.app on Render. This is also the default for that Render hostname when PUBLIC_URL is unset. Store credentials only on Render. Mount persistent storage at /app/.local for SQLite. Check a published link and its card after both services redeploy.

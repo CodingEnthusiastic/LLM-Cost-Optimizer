@@ -32,3 +32,10 @@
 **Learned:** An automated accessibility pass and a responsive layout do not establish mobile performance. The deployed page still needs an independent audit.
 **Stuck on:** Anonymous GitHub access returned 404. Hosting, live mail, live prompt testing and three customer interviews still need evidence. Published reading is labeled separately.
 **Tomorrow:** Check the hosted flow and CI if available, reconcile real interview notes, verify actual hours and complete the final log entry.
+
+## Day 6 — 2026-12-17
+**Hours worked:** ~0.05 (estimated assisted session time)
+**Shipped today:** Connected the Netlify frontend to Render using rewrites for API requests, public reports and preview images.
+**Learned:** Report links also need the frontend origin for social metadata and email.
+**Stuck on:** Persistent storage and live email delivery remain unverified.
+**Tomorrow:** Confirm the submission evidence and deadline from the invitation.

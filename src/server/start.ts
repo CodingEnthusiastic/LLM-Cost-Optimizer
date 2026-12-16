@@ -22,8 +22,13 @@ try {
 	console.error("Signup unavailable");
 }
 const port = Number(process.env.PORT ?? 3000);
-const origin = new URL(process.env.PUBLIC_URL ?? `http://localhost:${port}`)
-	.origin;
+// Keep share cards and emailed links on the frontend for this Render service.
+const publicUrl =
+	process.env.PUBLIC_URL ||
+	(process.env.RENDER_EXTERNAL_HOSTNAME === "llm-cost-optimizer.onrender.com"
+		? "https://tokenledger.netlify.app"
+		: undefined);
+const origin = new URL(publicUrl ?? `http://localhost:${port}`).origin;
 if (!/^https?:\/\//.test(origin)) throw Error("Provide an HTTP(S) PUBLIC_URL");
 let store: ReturnType<typeof reports> | undefined;
 try {
@@ -33,9 +38,9 @@ try {
 }
 let saveReport: ReturnType<typeof delivery> | undefined;
 try {
-	const { RESEND_API_KEY, MAIL_FROM, PUBLIC_URL } = process.env;
+	const { RESEND_API_KEY, MAIL_FROM } = process.env;
 	const mail =
-		RESEND_API_KEY && MAIL_FROM && PUBLIC_URL && origin.startsWith("https://")
+		RESEND_API_KEY && MAIL_FROM && publicUrl && origin.startsWith("https://")
 			? resend(RESEND_API_KEY, MAIL_FROM)
 			: undefined;
 	saveReport = delivery(
